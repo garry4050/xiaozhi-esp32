@@ -17,7 +17,7 @@
 #include "esp_io_expander_tca95xx_16bit.h"
 #include "esp_video.h"
 #include "led/circular_strip.h"
-#include "esp_lcd_jd9853.h"
+#include "esp_lcd_gc9a01.h"
 
 #define TAG "waveshare_s3_audio_board"
 
@@ -133,13 +133,13 @@ private:
         panel_config.rgb_ele_order = LCD_RGB_ELEMENT_ORDER_RGB;
         panel_config.bits_per_pixel = 16;
         //ESP_ERROR_CHECK(esp_lcd_new_panel_st7789(panel_io, &panel_config, &panel));
-        ESP_ERROR_CHECK(esp_lcd_new_panel_jd9853(panel_io, &panel_config, &panel));
+        ESP_ERROR_CHECK(esp_lcd_new_panel_gc9a01(panel_io, &panel_config, &panel));
         ESP_ERROR_CHECK(esp_lcd_panel_reset(panel));
         ESP_ERROR_CHECK(esp_lcd_panel_init(panel));
         ESP_ERROR_CHECK(esp_lcd_panel_invert_color(panel, true));
-        ESP_ERROR_CHECK(esp_lcd_panel_set_gap(panel, 0, 34));
+        
         ESP_ERROR_CHECK(esp_lcd_panel_mirror(panel, true, false));
-        ESP_ERROR_CHECK(esp_lcd_panel_swap_xy(panel, true));
+        ESP_ERROR_CHECK(esp_lcd_panel_disp_on_off(panel,true));
         display_ = new SpiLcdDisplay(panel_io, panel,
                                      DISPLAY_WIDTH, DISPLAY_HEIGHT, DISPLAY_OFFSET_X, DISPLAY_OFFSET_Y, DISPLAY_MIRROR_X, DISPLAY_MIRROR_Y, DISPLAY_SWAP_XY);
     }
