@@ -238,3 +238,4 @@ public:
 };
 
 DECLARE_BOARD(CustomBoard);
+
