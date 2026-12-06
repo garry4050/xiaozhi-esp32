@@ -76,20 +76,33 @@
 #define DISPLAY_OFFSET_Y  0
 #endif
 
-#ifdef CONFIG_AUDIO_BOARD_LCD_ST7789
-#define LCD_TYPE_ST7789_SERIAL
-#define DISPLAY_WIDTH   240
-#define DISPLAY_HEIGHT  240
+//#ifdef CONFIG_AUDIO_BOARD_LCD_ST7789
+//#define LCD_TYPE_ST7789_SERIAL
+//#define DISPLAY_WIDTH   240
+//#define DISPLAY_HEIGHT  240
+
+//#define DISPLAY_SWAP_XY false
+//#define DISPLAY_MIRROR_X true
+//#define DISPLAY_MIRROR_Y true
+//#define DISPLAY_INVERT_COLOR    true
+//#define BACKLIGHT_INVERT false
+//#define DISPLAY_OFFSET_X  0
+//#define DISPLAY_OFFSET_Y  0
+//#endif
+
+#ifdef CONFIG_AUDIO_BOARD_LCD_GC9A01
+#define LCD_TYPE_GC9A01_SERIAL
+#define DISPLAY_WIDTH  240
+#define DISPLAY_HEIGHT 240
 
 #define DISPLAY_SWAP_XY false
 #define DISPLAY_MIRROR_X true
 #define DISPLAY_MIRROR_Y true
-#define DISPLAY_INVERT_COLOR    true
+#define DISPLAY_INVERT_COLOR true
 #define BACKLIGHT_INVERT false
-#define DISPLAY_OFFSET_X  0
-#define DISPLAY_OFFSET_Y  0
+#define DISPLAY_OFFSET_X 0
+#define DISPLAY_OFFSET_Y 0
 #endif
-
 
 
 #endif // _BOARD_CONFIG_H_
