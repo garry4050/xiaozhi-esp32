@@ -185,9 +185,9 @@ SpiLcdDisplay::SpiLcdDisplay(esp_lcd_panel_io_handle_t panel_io, esp_lcd_panel_h
         .monochrome = false,
         .rotation =
             {
-                .swap_xy = false,
-                .mirror_x =- true,
-                .mirror_y = true,
+                .swap_xy = swap_xy,
+                .mirror_x = mirror_x,
+                .mirror_y = mirror_y,
             },
         .color_format = LV_COLOR_FORMAT_RGB565,
         .flags =
@@ -242,9 +242,9 @@ RgbLcdDisplay::RgbLcdDisplay(esp_lcd_panel_io_handle_t panel_io, esp_lcd_panel_h
         .vres = static_cast<uint32_t>(height_),
         .rotation =
             {
-                .swap_xy = false,
-                .mirror_x = true,
-                .mirror_y = true,
+                .swap_xy = swap_xy,
+                .mirror_x = mirror_x,
+                .mirror_y = mirror_y,
             },
         .flags =
             {
