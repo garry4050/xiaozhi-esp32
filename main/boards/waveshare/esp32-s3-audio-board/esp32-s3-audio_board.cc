@@ -107,9 +107,8 @@ private:
         ESP_ERROR_CHECK(esp_lcd_panel_mirror(panel, true, true));
         ESP_ERROR_CHECK(esp_lcd_panel_invert_color(panel, DISPLAY_INVERT_COLOR));
 
-        
-        display_ = new SpilcdDisplay(panel_io, panel,
-                             DISPLAY_WIDTH, DISPLAY_HEIGHT, DISPLAY_OFFSET_X, DISPLAY_OFFSET_Y, true, true, false);
+        display_ = new SpiLcdDisplay(panel_io, panel,
+                                     DISPLAY_WIDTH, DISPLAY_HEIGHT, DISPLAY_OFFSET_X, DISPLAY_OFFSET_Y, DISPLAY_MIRROR_X, DISPLAY_MIRROR_Y, DISPLAY_SWAP_XY);
     }
 
     void InitializeJd9853Display() {
@@ -237,5 +236,4 @@ public:
     }
 };
 
-DECLARE_BOARD(CustomBoard);
-
+DECLARE_BOARD(CustomBoard);-
