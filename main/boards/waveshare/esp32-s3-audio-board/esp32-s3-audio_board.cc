@@ -236,4 +236,4 @@ public:
     }
 };
 
-DECLARE_BOARD(CustomBoard);-
+DECLARE_BOARD(CustomBoard);
