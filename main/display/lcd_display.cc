@@ -1274,7 +1274,9 @@ bool LcdDisplay::SetEmotion(const char* emotion) {
         ShowEmotion();
         shown = true;
     }
-         lv_img_set_zoom(emoji_image_, 512);
+            lv_img_set_zoom(emoji_image_, 768);
+            lv_obj_center(emoji_image_);
+            lv_obj_center(emoji_label_);
 #if CONFIG_USE_WECHAT_MESSAGE_STYLE
     // In WeChat message style, if emotion is neutral, don't display it
     uint32_t child_count = lv_obj_get_child_cnt(content_);
