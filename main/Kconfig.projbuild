@@ -2,9 +2,9 @@ menu "Xiaozhi Assistant"
 
 config OTA_URL
     string "Default OTA URL"
-    default "https://api.tenclass.net/xiaozhi/ota/"
+    default "http://192.168.1.62:8003/xiaozhi/ota/"
     help
-        The application will access this URL to check for new firmwares and server address.
+      The application will access this URL to check for new firmwares and server address.
 
 choice
     prompt "Flash Assets"
