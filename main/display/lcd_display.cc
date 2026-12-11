@@ -187,7 +187,7 @@ SpiLcdDisplay::SpiLcdDisplay(esp_lcd_panel_io_handle_t panel_io, esp_lcd_panel_h
             {
                 .swap_xy = swap_xy,
                 .mirror_x = true,
-                .mirror_y = true--,
+                .mirror_y = true,
             },
         .color_format = LV_COLOR_FORMAT_RGB565,
         .flags =
