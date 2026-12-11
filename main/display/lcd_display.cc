@@ -1274,7 +1274,7 @@ bool LcdDisplay::SetEmotion(const char* emotion) {
         ShowEmotion();
         shown = true;
     }
-            lv_img_set_zoom(emoji_image_, 768);
+            lv_img_set_zoom(emoji_image_, 1536);
             lv_obj_center(emoji_image_);
             lv_obj_center(emoji_label_);
 #if CONFIG_USE_WECHAT_MESSAGE_STYLE
