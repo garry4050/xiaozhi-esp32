@@ -1,6 +1,6 @@
 ## IDF Component Manager Manifest File
 dependencies:
-  espressif/ip101:
+    espressif/esp32-camera: "^2.0.12"
     version: ^1.1.0
     rules:
     - if: target in [esp32p4]
