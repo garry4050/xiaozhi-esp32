@@ -156,6 +156,12 @@ private:
     }
 
     void InitializeCamera() {
+       uint8_t reg = 0x01;
+       uint8_t val = 0x00;
+       i2c_master_write_to_device(I2C_NUM_0, 0x20, &reg, 1, pdMS_TO_TICKS(100));
+       i2c_master_write_to_device(I2C_NUM_0, 0x20, &val, 1, pdMS_TO_TICKS(100));
+       vTaskDelay(pdMS_TO_TICKS(100));
+    
         static esp_cam_ctlr_dvp_pin_config_t dvp_pin_config = {
             .data_width = CAM_CTLR_DATA_WIDTH_8,
             .data_io = {
