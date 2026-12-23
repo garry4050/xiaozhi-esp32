@@ -3,7 +3,7 @@ dependencies:
   idf:
     version: ">=5.5.2"
   espressif/esp32-camera:
-    version: "^2.0.15"
+    version: ^2.1.6
     rules:
       - if: target in [esp32s3]
   waveshare/esp_lcd_sh8601: 1.0.2
