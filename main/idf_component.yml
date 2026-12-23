@@ -2,14 +2,14 @@
 dependencies:
   idf:
     version: ">=5.5.2"
-    espressif/esp32-camera:
+  espressif/esp32-camera:
     version: ^2.1.6
     rules:
       - if: target in [esp32s3]
-    espressif/esp_video:
+  espressif/esp_video:
     version: "^2.0.1"
     rules:
-      - if: target in [esp32s3] 
+      - if: target in [esp32s3]
   waveshare/esp_lcd_sh8601: 1.0.2
   espressif/esp_lcd_co5300: ^2.1.0
   espressif/esp_lcd_ili9341: ^2.1.0
