@@ -5,6 +5,7 @@
     "builds": [
         {
             "name": "esp32-s3-audio-board",
+            "wake_word": "hiesp",
             "sdkconfig_append": [
                 "CONFIG_USE_WECHAT_MESSAGE_STYLE=y",
                 "CONFIG_CAMERA_OV3660=y",
@@ -19,6 +20,5 @@
                 "CONFIG_CAMERA_OV5640_DVP_YUV422_800X600_10FPS=y",
                 "CONFIG_CAMERA_OV5640_DVP_IF_FORMAT_INDEX_DEFAULT=0"
             ]
-        }
     ]
 }
