@@ -25,7 +25,7 @@ jobs:
           shell: bash
           run: |
             source "$IDF_PATH/export.sh"
-            python scripts/build.py "waveshare/esp32-s3-audio-board" --name "esp32-s3-audio-board" --language "ru-RU" --wake-word "wn9_sophia_tts"
+            python scripts/build.py "waveshare/esp32-s3-audio-board" --name "esp32-s3-audio-board"
     
         - name: Upload artifacts
           uses: actions/upload-artifact@v7
