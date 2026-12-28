@@ -104,7 +104,7 @@ private:
         ESP_ERROR_CHECK(esp_lcd_panel_reset(panel));
         ESP_ERROR_CHECK(esp_lcd_panel_init(panel));
         ESP_ERROR_CHECK(esp_lcd_panel_swap_xy(panel, DISPLAY_SWAP_XY));
-        ESP_ERROR_CHECK(esp_lcd_panel_mirror(panel, true, true));
+        ESP_ERROR_CHECK(esp_lcd_panel_mirror(panel, DISPLAY_MIRROR_X, DISPLAY_MIRROR_Y));
         ESP_ERROR_CHECK(esp_lcd_panel_invert_color(panel, DISPLAY_INVERT_COLOR));
 
         display_ = new SpiLcdDisplay(panel_io, panel,
@@ -138,7 +138,7 @@ private:
         ESP_ERROR_CHECK(esp_lcd_panel_init(panel));
         ESP_ERROR_CHECK(esp_lcd_panel_invert_color(panel, true));
         
-        ESP_ERROR_CHECK(esp_lcd_panel_mirror(panel, true, true));
+        ESP_ERROR_CHECK(esp_lcd_panel_mirror(panel, true, false));
         ESP_ERROR_CHECK(esp_lcd_panel_disp_on_off(panel,true));
         display_ = new SpiLcdDisplay(panel_io, panel,
                                      DISPLAY_WIDTH, DISPLAY_HEIGHT, DISPLAY_OFFSET_X, DISPLAY_OFFSET_Y, DISPLAY_MIRROR_X, DISPLAY_MIRROR_Y, DISPLAY_SWAP_XY);
@@ -156,12 +156,6 @@ private:
     }
 
     void InitializeCamera() {
-       uint8_t reg = 0x01;
-       uint8_t val = 0x00;
-       i2c_master_write_to_device(I2C_NUM_0, 0x20, &reg, 1, pdMS_TO_TICKS(100));
-       i2c_master_write_to_device(I2C_NUM_0, 0x20, &val, 1, pdMS_TO_TICKS(100));
-       vTaskDelay(pdMS_TO_TICKS(100));
-    
         static esp_cam_ctlr_dvp_pin_config_t dvp_pin_config = {
             .data_width = CAM_CTLR_DATA_WIDTH_8,
             .data_io = {
@@ -199,8 +193,7 @@ private:
         };
 
         camera_ = new EspVideo(video_config);
-        camera_->SetVFlip(true); 
-        
+
     }
 public:
     CustomBoard() :
