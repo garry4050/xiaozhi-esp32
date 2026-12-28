@@ -41,11 +41,10 @@ Esp32Camera::Esp32Camera(const camera_config_t& config) {
     if (s) {
         if (s->id.PID == GC0308_PID) {
             s->set_hmirror(s, 0);  // Control camera mirror: 1 for mirror, 0 for normal
+        } else {
+            s->set_hmirror(s, 1);
+            s->set_vflip(s, 1);
         }
-#if CONFIG_XIAOZHI_CAMERA_MIRROR_CONFIGURED
-        s->set_hmirror(s, kConfiguredHMirror ? 1 : 0);
-        s->set_vflip(s, kConfiguredVFlip ? 1 : 0);
-#endif
         ESP_LOGI(TAG, "Camera initialized: format=%d", config.pixel_format);
     }
 
