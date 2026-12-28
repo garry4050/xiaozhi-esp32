@@ -199,7 +199,8 @@ private:
         };
 
         camera_ = new EspVideo(video_config);
-
+        camera_->SetHMirror(true);
+        camera_->SetVFlip(true);
     }
 public:
     CustomBoard() :
