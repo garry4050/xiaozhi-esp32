@@ -20,5 +20,6 @@
                 "CONFIG_CAMERA_OV5640_DVP_YUV422_800X600_10FPS=y",
                 "CONFIG_CAMERA_OV5640_DVP_IF_FORMAT_INDEX_DEFAULT=0"
             ]
+        }
     ]
 }
