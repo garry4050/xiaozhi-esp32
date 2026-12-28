@@ -38,6 +38,4 @@ dependencies:
       - if: target not in [esp32]
   78/uart-eth-modem:
     version: ~0.7.1
-    xiaozhi-fonts:
-    git: https://github.com/78/xiaozhi-fonts.git
-    
+  78/xiaozhi-fonts: ~2.0.0
